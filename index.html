@@ -1,13 +1,416 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TankPilot</title>
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="TankPilot – Behalte deine Fahrzeuge, Tankkosten und Kilometerstände im Blick.">
+  <title>TankPilot – Take control of your drive.</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0d10;
+      --panel: #13171c;
+      --orange: #ff762e;
+      --text: #f5f5f5;
+      --muted: #9299a3;
+      --line: #252a31;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    nav {
+      height: 76px;
+      padding: 0 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: rgba(11,13,16,.92);
+      backdrop-filter: blur(14px);
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 850;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--orange); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-right a:hover { color: white; }
+
+    .lang {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: white;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 620px;
+      padding: 110px 8% 100px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 60px;
+      max-width: 1500px;
+      margin: auto;
+    }
+
+    .eyebrow {
+      color: var(--orange);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 6vw, 78px);
+      line-height: 1.04;
+      letter-spacing: -4px;
+      margin-bottom: 25px;
+    }
+
+    h1 span { color: var(--orange); }
+
+    .hero p {
+      max-width: 490px;
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--orange);
+      color: #111;
+      padding: 14px 23px;
+      border-radius: 8px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px #ff762e40;
+    }
+
+    .preview {
+      background: linear-gradient(145deg, #1a2028, #101317);
+      border: 1px solid #303741;
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 30px 90px #0008;
+      transform: rotate(1deg);
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 35px;
+    }
+
+    .preview h2 {
+      font-size: 29px;
+      margin-bottom: 5px;
+    }
+
+    .preview .sub { color: var(--muted); font-size: 13px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      background: #20262e;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .stat small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .stat strong { font-size: 22px; }
+
+    .orange { color: var(--orange); }
+
+    .section {
+      padding: 95px 8%;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-inner {
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(32px, 4vw, 46px);
+      letter-spacing: -1.5px;
+      margin-bottom: 15px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--muted);
+      max-width: 550px;
+      margin: 0 auto 55px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 30px;
+      transition: .2s;
+    }
+
+    .feature:hover {
+      border-color: var(--orange);
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .feature h3 { margin-bottom: 10px; font-size: 19px; }
+
+    .feature p { color: var(--muted); font-size: 14px; }
+
+    .bottom {
+      text-align: center;
+      padding: 80px 8%;
+      background: linear-gradient(120deg, #171b20, #101317);
+      border-top: 1px solid var(--line);
+    }
+
+    .bottom h2 {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .bottom p { color: var(--muted); }
+
+    footer {
+      padding: 30px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a { margin-left: 20px; }
+    footer a:hover { color: white; }
+
+    @media (max-width: 800px) {
+      nav { padding: 0 5%; }
+      .nav-right { gap: 13px; }
+      .nav-right a { display: none; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 75px 7%;
+        gap: 45px;
+      }
+      h1 { letter-spacing: -2px; }
+      .features { grid-template-columns: 1fr; }
+      .section { padding: 70px 7%; }
+      footer { flex-direction: column; text-align: center; }
+      footer a { margin: 0 8px; }
+    }
+  </style>
 </head>
+
 <body>
-  <h1>TankPilot</h1>
-  <p>Dein Auto. Deine Tankkosten. Alles im Blick.</p>
-  <p>Unsere Website befindet sich im Aufbau.</p>
+  <nav>
+    <a class="logo" href="#">TANK<span>PILOT</span></a>
+    <div class="nav-right">
+      <a href="#features" data-de="Funktionen" data-en="Features">Funktionen</a>
+      <a href="#about" data-de="Über TankPilot" data-en="About">Über TankPilot</a>
+      <button class="lang" onclick="toggleLanguage()">EN / DE</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow" data-de="Dein Fahrzeug. Deine Kontrolle." data-en="Your car. Your control.">
+          Dein Fahrzeug. Deine Kontrolle.
+        </div>
+
+        <h1 data-de="Fahren.<br> Tanken.<br><span>Alles im Blick.</span>"
+             data-en="Drive.<br> Refuel.<br><span>Stay in control.</span>">
+          Fahren.<br>Tanken.<br><span>Alles im Blick.</span>
+        </h1>
+
+        <p data-de="Verwalte deine Fahrzeuge, behalte deine Tankkosten im Auge und verfolge deine Kilometerstände – alles an einem Ort."
+           data-en="Manage your vehicles, keep track of fuel expenses and monitor your mileage – all in one place.">
+          Verwalte deine Fahrzeuge, behalte deine Tankkosten im Auge und verfolge deine Kilometerstände – alles an einem Ort.
+        </p>
+
+        <a class="button" href="#features"
+           data-de="TankPilot entdecken →"
+           data-en="Discover TankPilot →">TankPilot entdecken →</a>
+      </div>
+
+      <div class="preview">
+        <div class="preview-top">
+          <span>TANKPILOT / OVERVIEW</span>
+          <span class="orange">●</span>
+        </div>
+        <div class="eyebrow" data-de="Dein Fahrzeug" data-en="Your vehicle">Dein Fahrzeug</div>
+        <h2>BMW 3 Series</h2>
+        <div class="sub" data-de="Fahrzeugübersicht" data-en="Vehicle overview">Fahrzeugübersicht</div>
+
+        <div class="stats">
+          <div class="stat">
+            <small data-de="Kilometerstand" data-en="Mileage">Kilometerstand</small>
+            <strong>84.250 <span class="orange">km</span></strong>
+          </div>
+          <div class="stat">
+            <small data-de="Letzter Tankpreis" data-en="Last fuel price">Letzter Tankpreis</small>
+            <strong>1,72 €</strong>
+          </div>
+          <div class="stat">
+            <small data-de="Tankfüllung" data-en="Fuel amount">Tankfüllung</small>
+            <strong>48,5 L</strong>
+          </div>
+          <div class="stat">
+            <small data-de="Tankkosten" data-en="Fuel expenses">Tankkosten</small>
+            <strong class="orange">83,42 €</strong>
+          </div>
+        </div>
+        <p style="font-size:11px;color:#777;margin-top:18px"
+           data-de="Illustrative Vorschau – Beispieldaten"
+           data-en="Illustrative preview – sample data">
+          Illustrative Vorschau – Beispieldaten
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-inner">
+        <h2 class="section-title"
+            data-de="Alles, was dein Auto braucht."
+            data-en="Everything your car needs.">
+          Alles, was dein Auto braucht.
+        </h2>
+        <p class="section-desc"
+           data-de="Weniger Überblick verlieren. Mehr Kontrolle über deine Fahrzeugkosten."
+           data-en="Less guesswork. More control over your vehicle expenses.">
+          Weniger Überblick verlieren. Mehr Kontrolle über deine Fahrzeugkosten.
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">⛽</div>
+            <h3 data-de="Tankhistorie" data-en="Fuel history">Tankhistorie</h3>
+            <p data-de="Behalte deine Tankvorgänge mit Datum, Menge und Preis im Überblick."
+               data-en="Keep track of every refuel, including date, amount and price.">
+              Behalte deine Tankvorgänge mit Datum, Menge und Preis im Überblick.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">📊</div>
+            <h3 data-de="Kosten im Blick" data-en="Track your costs">Kosten im Blick</h3>
+            <p data-de="Sieh, was du tankst und was dich deine Tankfüllungen kosten."
+               data-en="See how much fuel you buy and what each fill-up costs.">
+              Sieh, was du tankst und was dich deine Tankfüllungen kosten.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">🚘</div>
+            <h3 data-de="Mehrere Fahrzeuge" data-en="Multiple vehicles">Mehrere Fahrzeuge</h3>
+            <p data-de="Verwalte mehrere Fahrzeuge und behalte jeden Kilometerstand im Blick."
+               data-en="Manage multiple vehicles and keep track of every odometer reading.">
+              Verwalte mehrere Fahrzeuge und behalte jeden Kilometerstand im Blick.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom" id="about">
+      <h2 data-de="Bereit für mehr Überblick?" data-en="Ready for more control?">
+        Bereit für mehr Überblick?
+      </h2>
+      <p data-de="TankPilot. Dein Fahrzeugmanagement an einem Ort."
+         data-en="TankPilot. Your vehicle management, all in one place.">
+        TankPilot. Dein Fahrzeugmanagement an einem Ort.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 TankPilot</div>
+    <div>
+      <a href="privacy.html" data-de="Datenschutz" data-en="Privacy">Datenschutz</a>
+      <a href="support.html" data-de="Support" data-en="Support">Support</a>
+    </div>
+  </footer>
+
+  <script>
+    let language = "de";
+
+    function toggleLanguage() {
+      language = language === "de" ? "en" : "de";
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-de]").forEach(element => {
+        element.innerHTML = element.getAttribute("data-" + language);
+      });
+
+      document.querySelector(".lang").textContent =
+        language === "de" ? "EN / DE" : "DE / EN";
+    }
+  </script>
 </body>
 </html>

@@ -264,12 +264,30 @@
       footer { flex-direction: column; text-align: center; }
       footer a { margin: 0 8px; }
     }
+    .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 8px;
+}
   </style>
 </head>
 
 <body>
   <nav>
-    <a class="logo" href="#">TANK<span>PILOT</span></a>
+    <a class="logo" href="#">
+  <img src="tankpilot-logo.png" alt="TankPilot Logo">
+  TANK<span>PILOT</span>
+</a>
     <div class="nav-right">
       <a href="#features" data-de="Funktionen" data-en="Features">Funktionen</a>
       <a href="#about" data-de="Über TankPilot" data-en="About">Über TankPilot</a>

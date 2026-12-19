@@ -4,8 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="index, follow">
-
   <title>Datenschutzerklärung – TankPilot</title>
 
   <style>
@@ -26,8 +24,8 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                   Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Roboto, Arial, sans-serif;
       line-height: 1.7;
     }
 
@@ -117,6 +115,7 @@
 
     a {
       color: var(--accent);
+      overflow-wrap: anywhere;
     }
 
     footer {
@@ -166,227 +165,424 @@
 </header>
 
 <main>
+
   <h1>Datenschutzerklärung</h1>
 
-  <p class="updated">
-    Stand: 19. Dezember 2026
-  </p>
+  <p class="updated">Stand: 19. Dezember 2026</p>
 
   <div class="notice">
-    TankPilot ist eine App zur Verwaltung von Fahrzeugen,
-    Kilometerständen und Tankvorgängen. Fahrzeug- und Tankdaten
-    werden grundsätzlich lokal auf dem Gerät gespeichert.
-    Die App verwendet außerdem Expo Updates zur Bereitstellung
-    von App-Aktualisierungen.
+    TankPilot ermöglicht die Verwaltung von Fahrzeugen,
+    Kilometerständen, Tankvorgängen, Ladevorgängen und
+    damit verbundenen Kosten. Die eingegebenen Fahrzeugdaten
+    werden lokal auf dem Endgerät gespeichert. Für technische
+    App-Aktualisierungen wird Expo Updates verwendet.
   </div>
 
   <h2>1. Verantwortlicher</h2>
 
   <p>
-    Verantwortlich für die Datenverarbeitung im Zusammenhang
-    mit TankPilot ist:
+    Verantwortlich im Sinne der Datenschutz-Grundverordnung
+    (DSGVO) ist:
   </p>
 
   <p>
-    <strong>Ariane Meschig</strong><br>
+    <strong>Paul Meschig</strong><br>
     Lüttelforst 88a 41366 Schwalmtal<br>
     E-Mail: ariane.meschig@gmx.de
   </p>
 
-  <p>
-    Die Angaben zum Verantwortlichen müssen vor der Veröffentlichung
-    vollständig ergänzt und geprüft werden.
-  </p>
-
-  <h2>2. Allgemeine Informationen zur App</h2>
+  <h2>2. Allgemeine Informationen</h2>
 
   <p>
-    TankPilot ist eine mobile Anwendung, mit der Nutzer ihre Fahrzeuge,
-    Kilometerstände und Tankvorgänge verwalten können.
-  </p>
-
-  <p>
-    Die App benötigt kein Benutzerkonto und keine Registrierung.
-    Es wird kein eigener TankPilot-Server zur Speicherung der
-    Fahrzeug- oder Tankdaten betrieben.
-  </p>
-
-  <h2>3. Lokal gespeicherte Daten</h2>
-
-  <p>
-    Die App ermöglicht es Nutzern, folgende Informationen einzugeben
-    und auf ihrem Gerät zu speichern:
-  </p>
-
-  <ul>
-    <li>Fahrzeugnamen und Fahrzeugangaben</li>
-    <li>Kilometerstände</li>
-    <li>Tank- bzw. Kraftstoffvorgänge</li>
-    <li>Datum und Kilometerstand eines Tankvorgangs</li>
-    <li>Getankte Kraftstoffmenge</li>
-    <li>Kraftstoffpreis pro Liter und Gesamtkosten</li>
-    <li>App-Einstellungen, beispielsweise Sprache und Design</li>
-  </ul>
-
-  <p>
-    Diese Daten werden in einer lokalen SQLite-Datenbank auf dem
-    Endgerät gespeichert. Nach der bisherigen Prüfung des App-Codes
-    werden diese Daten nicht an einen eigenen TankPilot-Server
-    übertragen.
+    TankPilot ist eine kostenlose mobile Anwendung zur
+    Verwaltung von Fahrzeugen und Fahrzeugkosten.
+    Die App enthält keine Werbung und keine In-App-Käufe.
+    Eine Registrierung oder ein Benutzerkonto ist nicht
+    erforderlich.
   </p>
 
   <p>
-    Die App bietet derzeit keine eigene Benutzerregistrierung,
-    Kontenverwaltung oder Cloud-Synchronisierung.
+    Diese Datenschutzerklärung gilt für die TankPilot-App,
+    die zugehörige Website sowie die Kommunikation mit
+    dem TankPilot-Support.
   </p>
 
-  <h2>4. Expo Updates und technische Daten</h2>
+  <h2>3. Lokal gespeicherte App-Daten</h2>
 
   <p>
-    TankPilot verwendet die Technologie Expo Updates, um nach
-    App-Aktualisierungen zu suchen und unterstützte Updates
-    bereitzustellen.
-  </p>
-
-  <p>
-    Dabei kann das Endgerät eine Verbindung zu den Update-Diensten
-    von Expo herstellen. Im Rahmen dieser Kommunikation können
-    insbesondere folgende technische Informationen verarbeitet werden:
+    Bei der Nutzung der App können insbesondere folgende
+    Informationen auf dem Endgerät gespeichert werden:
   </p>
 
   <ul>
-    <li>Eine zufällig erzeugte Installationskennung</li>
-    <li>Das Betriebssystem und relevante Versionsinformationen</li>
-    <li>Die Projekt- und Update-Informationen der App</li>
-    <li>Informationen über fehlgeschlagene Updates</li>
-    <li>In bestimmten Fehlerfällen technische Fehlermeldungen</li>
-    <li>Die IP-Adresse, die bei der Serververbindung übertragen wird</li>
+    <li>Fahrzeugnamen und interne Fahrzeugkennungen</li>
+    <li>Aktuelle Kilometerstände</li>
+    <li>Kraftstoff- beziehungsweise Antriebsart</li>
+    <li>Tank- und elektrische Ladevorgänge</li>
+    <li>Datum und Kilometerstand der jeweiligen Vorgänge</li>
+    <li>Kraftstoff- beziehungsweise Energiemengen</li>
+    <li>Einzelpreise und Gesamtkosten</li>
+    <li>Erstellungs- und Änderungszeitpunkte von Einträgen</li>
+    <li>Sprache und Darstellungseinstellungen der App</li>
   </ul>
 
   <p>
-    Diese Verarbeitung dient der Bereitstellung, Verwaltung und
-    technischen Stabilität von App-Aktualisierungen.
+    Die Speicherung erfolgt in einer lokalen SQLite-Datenbank.
+    TankPilot betreibt keinen eigenen Server zur Speicherung
+    dieser Fahrzeugdaten und bietet keine eigene
+    Cloud-Synchronisierung an.
   </p>
 
   <p>
-    Nach den Angaben von Expo werden zufällige Installationskennungen
-    nicht aus Hardware-IDs oder Benutzerkonten abgeleitet.
-    Expo verwendet diese Informationen unter anderem zur Zuordnung
-    von Update-Anfragen und zur Auswertung von Update-Installationen.
+    Die Daten dienen ausschließlich der Bereitstellung
+    der vom Nutzer gewünschten Verwaltungsfunktionen.
+    Die Bereitstellung der jeweiligen Angaben ist freiwillig,
+    kann jedoch für einzelne App-Funktionen erforderlich sein.
   </p>
 
   <p>
-    Expo verarbeitet diese Daten als Dienstleister im Zusammenhang
-    mit der Bereitstellung des Update-Dienstes.
+    Soweit diese Verarbeitung der Erfüllung eines
+    Nutzungsverhältnisses dient, erfolgt sie auf Grundlage
+    von Art. 6 Abs. 1 lit. b DSGVO.
+  </p>
+
+  <h2>4. Expo Updates</h2>
+
+  <p>
+    TankPilot verwendet Expo Updates, einen technischen
+    Aktualisierungsdienst von Expo (650 Industries, Inc.,
+    USA).
   </p>
 
   <p>
-    Weitere Informationen zur Datenverarbeitung durch Expo finden
-    sich in der Datenschutzerklärung von Expo:
-    <a href="https://expo.dev/privacy" target="_blank"
-       rel="noopener noreferrer">
-      https://expo.dev/privacy
-    </a>
+    Beim Start der App kann bei bestehender Internetverbindung
+    eine Anfrage an die Update-Infrastruktur von Expo
+    (u.expo.dev) erfolgen, um verfügbare Aktualisierungen
+    abzurufen.
   </p>
 
   <p>
-    Ergänzende Informationen zu Expo Updates:
-    <a href="https://docs.expo.dev/eas-update/store-privacy-declarations/"
+    Dabei können insbesondere folgende technische
+    Informationen verarbeitet werden:
+  </p>
+
+  <ul>
+    <li>IP-Adresse und technische Verbindungsdaten</li>
+    <li>Zufällig erzeugte Installationskennung</li>
+    <li>Betriebssystem und Plattforminformationen</li>
+    <li>App-, Laufzeit- und Update-Versionen</li>
+    <li>Projekt- und Update-Kennungen</li>
+    <li>Informationen über Update-Installationen und Fehler</li>
+    <li>Technische Fehlermeldungen in bestimmten Fehlerfällen</li>
+  </ul>
+
+  <p>
+    Die Verarbeitung dient der Bereitstellung von
+    Aktualisierungen, der technischen Stabilität und
+    der Fehlerbehebung. Expo kann technische Informationen
+    außerdem zur Auswertung von Update-Installationen
+    verarbeiten.
+  </p>
+
+  <p>
+    Die zufällige Installationskennung wird nach Angaben
+    von Expo nicht aus einer Hardware-ID oder einem
+    Benutzerkonto abgeleitet.
+  </p>
+
+  <p>
+    Rechtsgrundlage für die zur Bereitstellung und
+    technischen Absicherung des Update-Dienstes erforderliche
+    Verarbeitung ist Art. 6 Abs. 1 lit. f DSGVO, soweit
+    die Voraussetzungen dieser Vorschrift erfüllt sind.
+    Das berechtigte Interesse besteht in der zuverlässigen,
+    sicheren und aktuellen Bereitstellung der Anwendung.
+  </p>
+
+  <p>
+    Weitere Informationen:
+  </p>
+
+  <ul>
+    <li>
+      <a href="https://expo.dev/privacy"
+         target="_blank" rel="noopener noreferrer">
+        Datenschutzerklärung von Expo
+      </a>
+    </li>
+    <li>
+      <a href="https://docs.expo.dev/eas-update/store-privacy-declarations/"
+         target="_blank" rel="noopener noreferrer">
+        Datenschutzinformationen zu Expo Updates
+      </a>
+    </li>
+  </ul>
+
+  <h2>5. Geräteberechtigungen und Tracking</h2>
+
+  <p>
+    TankPilot benötigt für seine vorgesehenen Funktionen
+    keinen Zugriff auf Kamera, Mikrofon, Standort,
+    Kontakte oder Fotomediathek.
+  </p>
+
+  <p>
+    Die App enthält keine eigenen Werbenetzwerke,
+    keine personalisierte Werbung und keine gesondert
+    integrierten Analyse- oder Tracking-SDKs.
+  </p>
+
+  <p>
+    Die technische Datenverarbeitung durch Expo Updates
+    bleibt hiervon unberührt.
+  </p>
+
+  <h2>6. Gerätesicherungen und iCloud</h2>
+
+  <p>
+    TankPilot bietet keine eigene Cloud-Sicherung an.
+    Abhängig von den Einstellungen des Betriebssystems
+    können lokale App-Daten jedoch Bestandteil einer
+    Gerätesicherung oder iCloud-Sicherung sein.
+  </p>
+
+  <p>
+    Diese Sicherungen werden durch die Funktionen und
+    Einstellungen des jeweiligen Betriebssystems
+    verwaltet. TankPilot betreibt hierfür keinen
+    eigenen Sicherungsdienst.
+  </p>
+
+  <p>
+    Weitere Informationen zur Datenverarbeitung durch
+    Apple finden sich unter:
+    <a href="https://www.apple.com/de/legal/privacy/"
        target="_blank" rel="noopener noreferrer">
-      Expo Updates – Datenschutzinformationen
-    </a>
+      Apple Datenschutz
+    </a>.
   </p>
 
-  <h2>5. Keine Werbung und kein eigenes Tracking</h2>
+  <h2>7. Website und GitHub Pages</h2>
 
   <p>
-    TankPilot enthält nach der bisherigen Prüfung keine bewusst
-    integrierten Werbenetzwerke und keine eigenen Analytics- oder
-    Tracking-Systeme.
-  </p>
-
-  <p>
-    Die technische Datenverarbeitung im Rahmen von Expo Updates
-    bleibt hiervon unberührt und wird im Abschnitt 4 beschrieben.
-  </p>
-
-  <h2>6. Speicherdauer und Löschung</h2>
-
-  <p>
-    Lokal gespeicherte Fahrzeug- und Tankdaten bleiben auf dem
-    Endgerät gespeichert, bis sie innerhalb der App gelöscht werden
-    oder die lokale App-Datenbank bzw. die App-Daten auf dem Gerät
-    entfernt werden.
+    Die TankPilot-Website wird über GitHub Pages,
+    einen Dienst von GitHub, Inc., USA, bereitgestellt.
   </p>
 
   <p>
-    Die Speicherdauer technischer Daten, die durch Expo Updates
-    verarbeitet werden, richtet sich nach den Datenschutz- und
-    Speicherregelungen des jeweiligen Dienstes.
-  </p>
-
-  <h2>7. Datensicherheit</h2>
-
-  <p>
-    TankPilot speichert Fahrzeug- und Tankdaten lokal in einer
-    SQLite-Datenbank auf dem Endgerät. Die App betreibt nach der
-    bisherigen Prüfung keinen eigenen Server zur Speicherung
-    dieser Daten.
-  </p>
-
-  <p>
-    Bei der Kommunikation mit Expo Update-Diensten erfolgt die
-    Verbindung über HTTPS. Die Sicherheit des Endgeräts und der
-    darauf gespeicherten App-Daten hängt auch von den Einstellungen
-    und Schutzmaßnahmen des jeweiligen Betriebssystems ab.
-  </p>
-
-  <h2>8. Rechtsgrundlagen der Verarbeitung</h2>
-
-  <p>
-    Soweit personenbezogene Daten verarbeitet werden, erfolgt die
-    Verarbeitung insbesondere auf Grundlage der jeweils anwendbaren
-    Datenschutzvorschriften.
-  </p>
-
-  <p>
-    Die konkrete Rechtsgrundlage für die einzelnen Verarbeitungsvorgänge
-    ist vom Verantwortlichen vor Veröffentlichung zu prüfen und
-    entsprechend zu ergänzen.
-  </p>
-
-  <h2>9. Rechte betroffener Personen</h2>
-
-  <p>
-    Betroffene Personen haben im Rahmen der gesetzlichen Voraussetzungen
-    insbesondere folgende Rechte:
+    Beim Aufruf der Website können durch den Hosting-Anbieter
+    technische Zugriffsdaten verarbeitet werden.
+    Dazu können insbesondere gehören:
   </p>
 
   <ul>
-    <li>Recht auf Auskunft über verarbeitete personenbezogene Daten</li>
-    <li>Recht auf Berichtigung unrichtiger Daten</li>
-    <li>Recht auf Löschung personenbezogener Daten</li>
-    <li>Recht auf Einschränkung der Verarbeitung</li>
-    <li>Recht auf Datenübertragbarkeit</li>
-    <li>Recht auf Widerspruch gegen bestimmte Verarbeitungen</li>
-    <li>Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde</li>
+    <li>IP-Adresse</li>
+    <li>Datum und Uhrzeit des Zugriffs</li>
+    <li>Aufgerufene Seiten und Dateien</li>
+    <li>Browser- und Geräteinformationen</li>
+    <li>Technische Fehler- und Verbindungsinformationen</li>
   </ul>
 
   <p>
-    Anfragen zu diesen Rechten können an die oben angegebene
-    Kontaktadresse gerichtet werden.
-  </p>
-
-  <h2>10. Änderungen dieser Datenschutzerklärung</h2>
-
-  <p>
-    Diese Datenschutzerklärung kann angepasst werden, wenn sich
-    Funktionen der App, die eingesetzten Dienste oder die
-    rechtlichen Anforderungen ändern.
+    Diese Verarbeitung dient der Bereitstellung,
+    Sicherheit und technischen Funktionsfähigkeit
+    der Website.
   </p>
 
   <p>
-    Es gilt die jeweils auf dieser Website veröffentlichte Version.
+    Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO,
+    soweit die Voraussetzungen dieser Vorschrift
+    erfüllt sind.
+  </p>
+
+  <p>
+    Weitere Informationen:
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+       target="_blank" rel="noopener noreferrer">
+      GitHub Datenschutzerklärung
+    </a>.
+  </p>
+
+  <h2>8. Support und Kontaktaufnahme</h2>
+
+  <p>
+    Bei einer Kontaktaufnahme per E-Mail werden die
+    vom Absender übermittelten Informationen verarbeitet,
+    soweit dies zur Bearbeitung der Anfrage erforderlich ist.
+  </p>
+
+  <p>
+    Hierzu können insbesondere die E-Mail-Adresse,
+    der Name, der Nachrichteninhalt und freiwillig
+    übermittelte technische Informationen gehören.
+  </p>
+
+  <p>
+    Für die E-Mail-Kommunikation wird GMX als
+    E-Mail-Dienst verwendet.
+  </p>
+
+  <p>
+    Die Verarbeitung erfolgt zur Bearbeitung von
+    Support-Anfragen, zur Fehlerbehebung und zur
+    Beantwortung von Datenschutzanfragen.
+  </p>
+
+  <p>
+    Rechtsgrundlage ist je nach Art der Anfrage
+    Art. 6 Abs. 1 lit. b, c oder f DSGVO.
+    Das berechtigte Interesse besteht insbesondere
+    in der sachgerechten Bearbeitung von Anfragen.
+  </p>
+
+  <p>
+    Weitere Informationen:
+    <a href="https://www.gmx.net/datenschutz/"
+       target="_blank" rel="noopener noreferrer">
+      GMX Datenschutz
+    </a>.
+  </p>
+
+  <h2>9. Empfänger und Drittlandübermittlungen</h2>
+
+  <p>
+    Im Zusammenhang mit den beschriebenen Funktionen
+    können technische Daten durch Expo, GitHub und
+    bei E-Mail-Anfragen durch GMX verarbeitet werden.
+  </p>
+
+  <p>
+    Bei der Nutzung internationaler technischer Dienste
+    kann eine Verarbeitung außerhalb der Europäischen
+    Union beziehungsweise des Europäischen
+    Wirtschaftsraums stattfinden, insbesondere in den USA.
+  </p>
+
+  <p>
+    Für solche Übermittlungen gelten die Anforderungen
+    der Art. 44 ff. DSGVO. Je nach Anbieter und
+    Verarbeitungsvorgang kommen insbesondere
+    Angemessenheitsbeschlüsse oder geeignete Garantien
+    wie EU-Standardvertragsklauseln in Betracht.
+  </p>
+
+  <p>
+    Informationen zu den jeweiligen internationalen
+    Datenübermittlungen finden sich in den
+    Datenschutzerklärungen der genannten Anbieter.
+  </p>
+
+  <h2>10. Speicherdauer und Datenlöschung</h2>
+
+  <p>
+    Lokal gespeicherte Fahrzeug-, Tank- und Ladedaten
+    bleiben grundsätzlich auf dem Endgerät gespeichert,
+    bis sie durch den Nutzer gelöscht werden.
+  </p>
+
+  <p>
+    Einzelne Tank- und Ladevorgänge können innerhalb
+    der App gelöscht werden. Beim Löschen eines
+    Fahrzeugs werden auch die zugehörigen Einträge
+    aus der lokalen Datenbank entfernt.
+  </p>
+
+  <p>
+    Beim vollständigen Löschen der App werden die
+    lokalen App-Daten grundsätzlich vom Endgerät
+    entfernt. Bereits vorhandene Gerätesicherungen
+    können hiervon unberührt bleiben.
+  </p>
+
+  <p>
+    Support-Nachrichten werden grundsätzlich nur so
+    lange aufbewahrt, wie dies zur Bearbeitung der
+    Anfrage, zur Erfüllung gesetzlicher Pflichten oder
+    zur Wahrung berechtigter Interessen erforderlich ist.
+  </p>
+
+  <p>
+    Für technische Daten bei externen Dienstleistern
+    gelten die jeweiligen Speicher- und Löschregelungen
+    der Anbieter.
+  </p>
+
+  <h2>11. Datensicherheit</h2>
+
+  <p>
+    Fahrzeugdaten werden lokal auf dem Endgerät
+    gespeichert. Die Sicherheit dieser Daten hängt
+    unter anderem von den Schutzmaßnahmen und
+    Einstellungen des Betriebssystems ab.
+  </p>
+
+  <p>
+    Die Website und der Expo-Update-Dienst werden
+    über HTTPS aufgerufen.
+  </p>
+
+  <h2>12. Rechte betroffener Personen</h2>
+
+  <p>
+    Betroffene Personen haben unter den jeweiligen
+    gesetzlichen Voraussetzungen insbesondere
+    folgende Rechte:
+  </p>
+
+  <ul>
+    <li>Auskunft gemäß Art. 15 DSGVO</li>
+    <li>Berichtigung gemäß Art. 16 DSGVO</li>
+    <li>Löschung gemäß Art. 17 DSGVO</li>
+    <li>Einschränkung gemäß Art. 18 DSGVO</li>
+    <li>Datenübertragbarkeit gemäß Art. 20 DSGVO</li>
+    <li>Widerspruch gemäß Art. 21 DSGVO</li>
+    <li>Widerruf einer gegebenenfalls erteilten Einwilligung</li>
+    <li>Beschwerde gemäß Art. 77 DSGVO</li>
+  </ul>
+
+  <p>
+    Datenschutzanfragen können an die unter Abschnitt 1
+    angegebene Kontaktadresse gerichtet werden.
+  </p>
+
+  <h2>13. Beschwerderecht</h2>
+
+  <p>
+    Betroffene Personen haben das Recht, sich bei einer
+    zuständigen Datenschutzaufsichtsbehörde zu beschweren.
+  </p>
+
+  <p>
+    Eine Übersicht der deutschen Datenschutzaufsichtsbehörden
+    findet sich unter:
+    <a href="https://www.datenschutzkonferenz-online.de/"
+       target="_blank" rel="noopener noreferrer">
+      Datenschutzkonferenz
+    </a>.
+  </p>
+
+  <h2>14. Automatisierte Entscheidungen</h2>
+
+  <p>
+    TankPilot verwendet keine automatisierte
+    Entscheidungsfindung einschließlich Profiling
+    im Sinne des Art. 22 DSGVO.
+  </p>
+
+  <h2>15. Änderungen der Datenschutzerklärung</h2>
+
+  <p>
+    Diese Datenschutzerklärung kann angepasst werden,
+    wenn sich die Funktionen der App, die eingesetzten
+    Dienste oder die rechtlichen Anforderungen ändern.
+  </p>
+
+  <p>
+    Die aktuelle Fassung ist jederzeit unter
+    <a href="https://tankpilot-official.github.io/privacy.html">
+      tankpilot-official.github.io/privacy.html
+    </a>
+    abrufbar.
   </p>
 
 </main>
@@ -400,4 +596,3 @@
 
 </body>
 </html>
-

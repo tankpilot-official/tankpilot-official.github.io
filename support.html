@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support – TankPilot</title>
+
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #14171c;
+      --text: #f2f2f2;
+      --muted: #a5aab3;
+      --accent: #ff762e;
+      --border: #292d34;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 22px 20px;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 850;
+      letter-spacing: -1px;
+    }
+
+    .logo img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 55px auto;
+      padding: 0 22px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-top: 40px;
+    }
+
+    p {
+      color: #d3d6dc;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 35px;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 35px;
+    }
+
+    .contact-card h2 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0d10;
+      padding: 12px 24px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 700;
+      margin-top: 12px;
+      transition: opacity 0.2s;
+    }
+
+    .button:hover {
+      opacity: 0.85;
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    details[open] summary {
+      color: var(--accent);
+    }
+
+    details p {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer a {
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav a {
+        margin: 0 14px 0 0;
+      }
+
+      main {
+        margin-top: 35px;
+      }
+
+      .contact-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="index.html">
+      <img src="tankpilot-logo.png" alt="TankPilot Logo">
+      TANK<span>PILOT</span>
+    </a>
+
+    <nav>
+      <a href="index.html">Startseite</a>
+      <a href="privacy.html">Datenschutz</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <h1>Wie können wir dir helfen?</h1>
+
+  <p class="intro">
+    Du hast Fragen zu TankPilot, möchtest einen Fehler melden
+    oder hast eine Idee zur Verbesserung der App?
+    Hier findest du Hilfe.
+  </p>
+
+  <div class="contact-card">
+    <h2>Kontaktiere uns</h2>
+
+    <p>
+      Bei technischen Problemen, Fragen oder Verbesserungsvorschlägen
+      kannst du dich per E-Mail an den TankPilot-Support wenden.
+    </p>
+
+    <p>
+      Beschreibe dein Anliegen möglichst genau und gib bei technischen
+      Problemen nach Möglichkeit deine App-Version, dein Gerätemodell
+      und deine iOS-Version an.
+      Bitte sende keine vertraulichen oder unnötigen persönlichen Daten.
+    </p>
+
+    <a class="button"
+       href="mailto:ariane.meschig@gmx.de?subject=TankPilot%20Support">
+      E-Mail schreiben
+    </a>
+  </div>
+
+  <h2>Häufig gestellte Fragen</h2>
+
+  <details>
+    <summary>Was ist TankPilot?</summary>
+    <p>
+      TankPilot hilft dir dabei, deine Fahrzeuge, Kilometerstände,
+      Tankvorgänge und Kraftstoffkosten übersichtlich zu verwalten.
+    </p>
+  </details>
+
+  <details>
+    <summary>Brauche ich ein Benutzerkonto?</summary>
+    <p>
+      Nein. TankPilot kann ohne Registrierung und ohne
+      Benutzerkonto verwendet werden.
+    </p>
+  </details>
+
+  <details>
+    <summary>Kann ich mehrere Fahrzeuge verwalten?</summary>
+    <p>
+      Ja. Du kannst mehrere Fahrzeuge hinzufügen und deren
+      Kilometerstände und Tankvorgänge getrennt verwalten.
+    </p>
+  </details>
+
+  <details>
+    <summary>Wo werden meine Fahrzeugdaten gespeichert?</summary>
+    <p>
+      Deine Fahrzeug- und Tankdaten werden lokal auf deinem
+      Gerät gespeichert. Weitere Informationen zur
+      Datenverarbeitung findest du in unserer
+      <a href="privacy.html">Datenschutzerklärung</a>.
+    </p>
+  </details>
+
+  <details>
+    <summary>Kann ich meine Daten auf ein anderes Gerät übertragen?</summary>
+    <p>
+      TankPilot verfügt derzeit über keine eigene
+      Cloud-Synchronisierung. Eine automatische Übertragung
+      durch TankPilot auf andere Geräte ist daher nicht verfügbar.
+    </p>
+  </details>
+
+  <details>
+    <summary>Was passiert, wenn ich die App lösche?</summary>
+    <p>
+      Beim vollständigen Löschen der App können auch die lokal
+      gespeicherten Fahrzeug- und Tankdaten verloren gehen.
+      Eine Wiederherstellung durch den TankPilot-Support
+      ist nicht möglich.
+    </p>
+  </details>
+
+  <details>
+    <summary>Was mache ich, wenn die App nicht funktioniert?</summary>
+    <p>
+      Versuche zunächst, die App vollständig zu schließen
+      und erneut zu öffnen. Prüfe außerdem, ob eine
+      Aktualisierung verfügbar ist. Sollte das Problem
+      weiterhin bestehen, kontaktiere den Support.
+    </p>
+  </details>
+
+  <details>
+    <summary>Kann ich Verbesserungsvorschläge einreichen?</summary>
+    <p>
+      Ja. Verbesserungsvorschläge und Ideen für neue
+      Funktionen kannst du jederzeit per E-Mail einreichen.
+    </p>
+  </details>
+
+</main>
+
+<footer>
+  <p>© 2026 TankPilot</p>
+  <a href="index.html">Startseite</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Datenschutz</a>
+</footer>
+
+</body>
+</html>

@@ -294,6 +294,7 @@
     .feature-copy p { color:var(--muted); }
     .feature-phone { width:min(100%,285px); margin:auto; }
     .feature-phone img { display:block; width:100%; max-height:62dvh; object-fit:contain; }
+    .feature-image-wait { width:100%; aspect-ratio:1320 / 2868; max-height:62dvh; display:grid; place-items:center; color:var(--muted); font-size:12px; text-align:center; }
     .feature-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:24px; }
     .feature-counter { color:var(--muted); font-size:13px; }
     .feature-note { font-size:11px; color:var(--muted); text-align:center; margin-top:10px; }
@@ -466,12 +467,82 @@
     const featureData = [{"de": "Tankhistorie", "en": "Fuel history", "desc": {"de": "Jeder Tankvorgang auf einen Blick: Datum, Kilometerstand, getankte Menge, Preis pro Liter und Gesamtkosten. Auch Ladevorgänge lassen sich dokumentieren.", "en": "Every refueling session at a glance: date, mileage, amount, price per litre and total cost. Charging sessions can also be recorded."}, "image": {"de": "tankhistorie.png", "en": "tankhistorie-en.png"}}, {"de": "Kosten im Blick", "en": "Track your costs", "desc": {"de": "Verfolge Preisentwicklungen und vergleiche deine Ausgaben mit übersichtlichen Diagrammen und Statistiken.", "en": "Track price trends and compare your expenses with clear charts and statistics."}, "image": {"de": "kosten.png", "en": "kosten-en.png"}}, {"de": "Mehrere Fahrzeuge", "en": "Multiple vehicles", "desc": {"de": "Deine gesamte Garage an einem Ort. Jedes Fahrzeug hat seine eigene Übersicht, Historie und Statistik.", "en": "Your entire garage in one place. Each vehicle has its own dashboard, history and statistics."}, "image": {"de": "fahrzeuge.png", "en": "fahrzeuge-en.png"}}];
     const featureDialog = document.querySelector('.feature-dialog');
     let featureIndex = 0, featureTrigger = null;
+    // Load and decode all six screenshots in advance.
+    const screenshotCache = new Map();
+    const screenshotContainer = document.querySelector('.feature-phone');
+    let screenshotRequest = 0;
+
+    function preloadScreenshot(url) {
+      const existing = screenshotCache.get(url);
+      if (existing) return existing;
+
+      const image = new Image();
+      const entry = { image, ready: false, promise: null };
+      screenshotCache.set(url, entry);
+      entry.promise = new Promise(resolve => {
+        image.onload = async () => {
+          try {
+            if (typeof image.decode === 'function') await image.decode();
+          } catch {
+            // A successfully loaded image remains usable if decode() fails.
+          }
+          if (image.naturalWidth > 0) {
+            entry.ready = true;
+            resolve(image);
+          } else {
+            screenshotCache.delete(url);
+            resolve(null);
+          }
+        };
+        image.onerror = () => {
+          screenshotCache.delete(url);
+          resolve(null);
+        };
+        image.src = url;
+      });
+      return entry;
+    }
+
+    // Prioritize the default language, then preload the English screenshots.
+    for (const lang of ['de', 'en']) {
+      featureData.forEach(feature => preloadScreenshot(feature.image[lang]));
+    }
+
+    function showScreenshot(url, alt) {
+      const request = ++screenshotRequest;
+      const entry = preloadScreenshot(url);
+
+      function showImage(image) {
+        image.id = 'feature-image';
+        image.alt = alt;
+        screenshotContainer.replaceChildren(image);
+      }
+
+      if (entry.ready) {
+        showImage(entry.image);
+        return;
+      }
+
+      // Never leave the previous screenshot visible while the new one loads.
+      const placeholder = document.createElement('div');
+      placeholder.className = 'feature-image-wait';
+      placeholder.setAttribute('role', 'status');
+      placeholder.textContent = language === 'de' ? 'Bild wird geladen …' : 'Loading screenshot …';
+      screenshotContainer.replaceChildren(placeholder);
+
+      entry.promise.then(image => {
+        // Ignore an earlier request if the user has already switched cards or languages.
+        if (request !== screenshotRequest) return;
+        if (image) showImage(image);
+        else placeholder.textContent = language === 'de' ? 'Bild konnte nicht geladen werden.' : 'Screenshot could not be loaded.';
+      });
+    }
+
     function renderFeature() {
       const f = featureData[featureIndex];
       document.getElementById('feature-title').textContent = f[language];
       document.getElementById('feature-description').textContent = f.desc[language];
-      const img = document.getElementById('feature-image');
-      img.src = f.image[language]; img.alt = f[language];
+      showScreenshot(f.image[language], f[language]);
       document.querySelector('.feature-counter').textContent = `${featureIndex+1} / ${featureData.length}`;
       document.querySelector('.feature-close').ariaLabel = language === 'de' ? 'Schließen' : 'Close';
       document.getElementById('feature-prev').ariaLabel = language === 'de' ? 'Zurück' : 'Previous';

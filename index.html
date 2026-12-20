@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -279,13 +278,35 @@
   object-fit: contain;
   border-radius: 8px;
 }
+  
+    .feature { cursor:pointer; position:relative; text-align:left; color:inherit; font:inherit; width:100%; }
+    .feature:focus-visible, .feature-dialog button:focus-visible { outline:2px solid var(--orange); outline-offset:4px; }
+    .feature-more { display:block; color:var(--orange); font-size:13px; font-weight:700; margin-top:18px; }
+    .feature-dialog { position:fixed; inset:0; margin:auto; width:min(850px,92vw); max-height:90dvh; overflow:auto; background:#13171c; color:var(--text); border:1px solid #39332e; border-radius:24px; padding:32px; box-shadow:0 24px 100px #000b,0 0 60px #ff762e15; }
+    .feature-dialog::backdrop { background:#050608bb; backdrop-filter:blur(12px); }
+    .feature-dialog[open] { animation:feature-in .28s ease both; }
+    @keyframes feature-in { from { opacity:0; transform:translateY(14px) scale(.96); } to { opacity:1; transform:none; } }
+    .feature-dialog button { font:inherit; color:var(--text); background:#20262e; border:1px solid var(--line); border-radius:10px; cursor:pointer; padding:9px 15px; }
+    .feature-dialog button:hover { border-color:var(--orange); }
+    .feature-close { position:absolute; top:15px; right:15px; }
+    .feature-content { display:grid; grid-template-columns:1fr 1fr; gap:35px; align-items:center; }
+    .feature-copy h2 { font-size:clamp(28px,4vw,40px); line-height:1.15; margin:12px 0 20px; letter-spacing:-1px; }
+    .feature-copy p { color:var(--muted); }
+    .feature-phone { width:min(100%,285px); margin:auto; }
+    .feature-phone img { display:block; width:100%; max-height:62dvh; object-fit:contain; }
+    .feature-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:24px; }
+    .feature-counter { color:var(--muted); font-size:13px; }
+    .feature-note { font-size:11px; color:var(--muted); text-align:center; margin-top:10px; }
+    @media(max-width:650px) { .feature-dialog { padding:24px 18px; } .feature-content { grid-template-columns:1fr; gap:20px; } .feature-copy { padding-top:25px; } .feature-phone { width:min(85%,250px); } }
+    @media(prefers-reduced-motion:reduce) { .feature-dialog[open] { animation:none; } .feature { transition:none; } }
+
   </style>
 </head>
 
 <body>
   <nav>
     <a class="logo" href="#">
-  <img src="tankpilot-logo.png" alt="TankPilot Logo">
+  <img src="tankpilot-logo.png" alt="TankPilot">
   TANK<span>PILOT</span>
 </a>
     <div class="nav-right">
@@ -319,29 +340,29 @@
 
       <div class="preview">
         <div class="preview-top">
-          <span>TANKPILOT / OVERVIEW</span>
+          <span data-de="TANKPILOT / ÜBERSICHT" data-en="TANKPILOT / OVERVIEW">TANKPILOT / ÜBERSICHT</span>
           <span class="orange">●</span>
         </div>
         <div class="eyebrow" data-de="Dein Fahrzeug" data-en="Your vehicle">Dein Fahrzeug</div>
-        <h2>BMW 3 Series</h2>
+        <h2 data-de="BMW 3er" data-en="BMW 3 Series">BMW 3er</h2>
         <div class="sub" data-de="Fahrzeugübersicht" data-en="Vehicle overview">Fahrzeugübersicht</div>
 
         <div class="stats">
           <div class="stat">
             <small data-de="Kilometerstand" data-en="Mileage">Kilometerstand</small>
-            <strong>84.250 <span class="orange">km</span></strong>
+            <strong><span data-de="84.250" data-en="84,250">84.250</span> <span class="orange">km</span></strong>
           </div>
           <div class="stat">
             <small data-de="Letzter Tankpreis" data-en="Last fuel price">Letzter Tankpreis</small>
-            <strong>1,72 €</strong>
+            <strong data-de="1,72 €" data-en="€1.72">1,72 €</strong>
           </div>
           <div class="stat">
             <small data-de="Tankfüllung" data-en="Fuel amount">Tankfüllung</small>
-            <strong>48,5 L</strong>
+            <strong data-de="48,5 L" data-en="48.5 L">48,5 L</strong>
           </div>
           <div class="stat">
             <small data-de="Tankkosten" data-en="Fuel expenses">Tankkosten</small>
-            <strong class="orange">83,42 €</strong>
+            <strong class="orange" data-de="83,42 €" data-en="€83.42">83,42 €</strong>
           </div>
         </div>
         <p style="font-size:11px;color:#777;margin-top:18px"
@@ -366,31 +387,34 @@
         </p>
 
         <div class="features">
-          <div class="feature">
+          <div class="feature" role="button" tabindex="0" aria-haspopup="dialog" data-feature="0">
             <div class="feature-icon">⛽</div>
             <h3 data-de="Tankhistorie" data-en="Fuel history">Tankhistorie</h3>
             <p data-de="Behalte deine Tankvorgänge mit Datum, Menge und Preis im Überblick."
                data-en="Keep track of every refuel, including date, amount and price.">
               Behalte deine Tankvorgänge mit Datum, Menge und Preis im Überblick.
             </p>
+            <span class="feature-more" data-de="Entdecken →" data-en="Explore →">Entdecken →</span>
           </div>
 
-          <div class="feature">
+          <div class="feature" role="button" tabindex="0" aria-haspopup="dialog" data-feature="1">
             <div class="feature-icon">📊</div>
             <h3 data-de="Kosten im Blick" data-en="Track your costs">Kosten im Blick</h3>
             <p data-de="Sieh, was du tankst und was dich deine Tankfüllungen kosten."
                data-en="See how much fuel you buy and what each fill-up costs.">
               Sieh, was du tankst und was dich deine Tankfüllungen kosten.
             </p>
+            <span class="feature-more" data-de="Entdecken →" data-en="Explore →">Entdecken →</span>
           </div>
 
-          <div class="feature">
+          <div class="feature" role="button" tabindex="0" aria-haspopup="dialog" data-feature="2">
             <div class="feature-icon">🚘</div>
             <h3 data-de="Mehrere Fahrzeuge" data-en="Multiple vehicles">Mehrere Fahrzeuge</h3>
             <p data-de="Verwalte mehrere Fahrzeuge und behalte jeden Kilometerstand im Blick."
                data-en="Manage multiple vehicles and keep track of every odometer reading.">
               Verwalte mehrere Fahrzeuge und behalte jeden Kilometerstand im Blick.
             </p>
+            <span class="feature-more" data-de="Entdecken →" data-en="Explore →">Entdecken →</span>
           </div>
         </div>
       </div>
@@ -415,6 +439,11 @@
     </div>
   </footer>
 
+<dialog class="feature-dialog" aria-labelledby="feature-title">
+<button class="feature-close" type="button" aria-label="Schließen">✕</button>
+<div class="feature-content"><div class="feature-copy"><div class="eyebrow" data-de="TankPilot entdecken" data-en="Discover TankPilot">TankPilot entdecken</div><h2 id="feature-title"></h2><p id="feature-description"></p></div><div><div class="feature-phone"><img id="feature-image" alt=""></div><p class="feature-note" data-de="Original-App-Ansicht (Deutsch)" data-en="Actual app screenshot (English)">Original-App-Ansicht (Deutsch)</p></div></div>
+<div class="feature-controls"><button type="button" id="feature-prev" aria-label="Zurück">←</button><span class="feature-counter" aria-live="polite"></span><button type="button" id="feature-next" aria-label="Weiter">→</button></div>
+</dialog>
   <script>
     let language = "de";
 
@@ -428,7 +457,39 @@
 
       document.querySelector(".lang").textContent =
         language === "de" ? "EN / DE" : "DE / EN";
+      document.querySelector('meta[name="description"]').content = language === "de"
+        ? "TankPilot – Behalte deine Fahrzeuge, Tankkosten und Kilometerstände im Blick."
+        : "TankPilot – Keep track of your vehicles, fuel expenses and mileage.";
+      if (featureDialog.open) renderFeature();
     }
+
+    const featureData = [{"de": "Tankhistorie", "en": "Fuel history", "desc": {"de": "Jeder Tankvorgang auf einen Blick: Datum, Kilometerstand, getankte Menge, Preis pro Liter und Gesamtkosten. Auch Ladevorgänge lassen sich dokumentieren.", "en": "Every refueling session at a glance: date, mileage, amount, price per litre and total cost. Charging sessions can also be recorded."}, "image": {"de": "tankhistorie.png", "en": "tankhistorie-en.png"}}, {"de": "Kosten im Blick", "en": "Track your costs", "desc": {"de": "Verfolge Preisentwicklungen und vergleiche deine Ausgaben mit übersichtlichen Diagrammen und Statistiken.", "en": "Track price trends and compare your expenses with clear charts and statistics."}, "image": {"de": "kosten.png", "en": "kosten-en.png"}}, {"de": "Mehrere Fahrzeuge", "en": "Multiple vehicles", "desc": {"de": "Deine gesamte Garage an einem Ort. Jedes Fahrzeug hat seine eigene Übersicht, Historie und Statistik.", "en": "Your entire garage in one place. Each vehicle has its own dashboard, history and statistics."}, "image": {"de": "fahrzeuge.png", "en": "fahrzeuge-en.png"}}];
+    const featureDialog = document.querySelector('.feature-dialog');
+    let featureIndex = 0, featureTrigger = null;
+    function renderFeature() {
+      const f = featureData[featureIndex];
+      document.getElementById('feature-title').textContent = f[language];
+      document.getElementById('feature-description').textContent = f.desc[language];
+      const img = document.getElementById('feature-image');
+      img.src = f.image[language]; img.alt = f[language];
+      document.querySelector('.feature-counter').textContent = `${featureIndex+1} / ${featureData.length}`;
+      document.querySelector('.feature-close').ariaLabel = language === 'de' ? 'Schließen' : 'Close';
+      document.getElementById('feature-prev').ariaLabel = language === 'de' ? 'Zurück' : 'Previous';
+      document.getElementById('feature-next').ariaLabel = language === 'de' ? 'Weiter' : 'Next';
+    }
+    function moveFeature(delta) { featureIndex = (featureIndex + delta + featureData.length) % featureData.length; renderFeature(); }
+    document.querySelectorAll('[data-feature]').forEach(card => {
+      function open() { featureTrigger = card; featureIndex = Number(card.dataset.feature); renderFeature(); featureDialog.showModal(); document.body.style.overflow = 'hidden'; }
+      card.addEventListener('click',open);
+      card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();open();} });
+    });
+    document.querySelector('.feature-close').addEventListener('click',()=>featureDialog.close());
+    document.getElementById('feature-prev').addEventListener('click',()=>moveFeature(-1));
+    document.getElementById('feature-next').addEventListener('click',()=>moveFeature(1));
+    featureDialog.addEventListener('click',e=>{if(e.target===featureDialog){const r=featureDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)featureDialog.close();}});
+    featureDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')moveFeature(-1);if(e.key==='ArrowRight')moveFeature(1);});
+    featureDialog.addEventListener('close',()=>{document.body.style.overflow='';featureTrigger?.focus();});
+
   </script>
 </body>
 </html>
